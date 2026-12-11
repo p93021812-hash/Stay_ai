@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅遊住宿推薦體驗與決策調查｜學術研究問卷</title>
+<style>
+:root{
+  --blue:#2869c7;
+  --navy:#17345d;
+  --ink:#1f2937;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --bg:#f4f7fb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{max-width:1050px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-0.3px;color:var(--navy)}.logo span{color:var(--blue)}
+.tag{font-size:12px;color:var(--blue);background:#edf4ff;padding:6px 12px;border-radius:30px;font-weight:700;white-space:nowrap}
+main{max-width:850px;margin:26px auto;padding:0 18px 60px}
+
+.hero{background:linear-gradient(125deg,#17345d,#2869c7);color:#fff;border-radius:20px;padding:26px 30px;margin-bottom:20px}
+.hero h1{font-size:19px;margin:0;line-height:1.75;font-weight:700;letter-spacing:0.2px}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:18px;box-shadow:0 7px 24px #18365a0a}
+.prog-wrap{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.prog-track{flex:1;height:7px;background:#e8edf4;border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--blue);border-radius:99px;transition:width .25s ease}
+.prog-label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+.kicker{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:.8px}
+.panel h2{font-size:22px;margin:7px 0 10px;color:var(--navy);line-height:1.35}
+/* 第一頁之後的最上方標題調高 2px */
+.panel:not(#step0) .kicker{font-size:14px}
+.panel:not(#step0) h2{font-size:24px}
+
+.desc{color:var(--muted);line-height:1.8;margin:0 0 18px;font-size:14.5px}
+
+/* 研究說明卡片 */
+.letter-box{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:22px 24px;line-height:1.85;font-size:15px;color:#1e293b}
+.letter-box p{margin:0 0 12px}
+.letter-box p:last-child{margin-bottom:0}
+.consent-list{margin:8px 0 0;padding-left:22px}
+.consent-list > li{margin-bottom:12px;line-height:1.85}
+.consent-list > li:last-child{margin-bottom:0}
+.consent-sublist{margin:6px 0 0;padding-left:20px;list-style-type:disc}
+.consent-sublist li{margin-bottom:4px;line-height:1.75}
+.consent-sublist li:last-child{margin-bottom:0}
+
+/* 填答同意確認單選卡片 */
+.consent-heading{font-size:15.5px;font-weight:800;color:var(--navy);margin:22px 0 10px}
+.consent-group{display:flex;flex-direction:column;gap:10px}
+.consent-option{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:#fff;
+  border:1.5px solid #dce3ed;
+  border-radius:12px;
+  padding:14px 16px;
+  cursor:pointer;
+  transition:.15s;
+}
+.consent-option:hover{border-color:#9dbbe6;background:#f8fbff}
+.consent-option.selected-agree{border-color:var(--blue);background:#edf4ff}
+.consent-option.selected-decline{border-color:#64748b;background:#f1f5f9}
+.consent-option input{
+  width:19px;
+  height:19px;
+  margin-top:3px;
+  accent-color:var(--blue);
+  cursor:pointer;
+  flex:none;
+}
+.consent-option span{font-size:14.5px;font-weight:650;color:var(--navy);line-height:1.65}
+.consent-option .opt-hint{color:var(--muted);font-weight:500;font-size:13.5px}
+
+/* 適度強化的實驗情境說明框 */
+.scenario-box{
+  background:#f0f6ff;
+  border:1px solid #c7dcfa;
+  border-left:4.5px solid var(--blue);
+  border-radius:12px;
+  padding:16px 20px;
+  margin:12px 0 16px;
+}
+.scenario-box-label{
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--blue);
+  letter-spacing:.6px;
+  margin-bottom:6px;
+}
+.scenario-box p{
+  margin:0;
+  font-size:16px;
+  line-height:1.85;
+  color:var(--navy);
+  font-weight:500;
+}
+.scenario-box strong{
+  font-weight:800;
+  color:#0f294d;
+  text-decoration:underline;
+  text-decoration-color:#93c5fd;
+  text-underline-offset:4px;
+  text-decoration-thickness:2px;
+}
+
+/* 精簡版情境提醒條 */
+.scenario-note{
+  background:#f4f8ff;
+  border:1px solid #d5e5fc;
+  border-left:4px solid var(--blue);
+  color:#1e3a5f;
+  padding:11px 15px;
+  border-radius:10px;
+  font-size:13.5px;
+  line-height:1.7;
+  margin-bottom:16px;
+}
+
+.question{padding:16px 0;border-top:1px solid #edf0f5}
+.question:first-of-type{border-top:0}
+.qtitle{font-weight:700;margin-bottom:11px;line-height:1.65;font-size:15px}
+.choices{display:flex;gap:9px;flex-wrap:wrap}
+.choice{border:1px solid #dce3ed;border-radius:10px;padding:10px 19px;cursor:pointer;background:#fff;color:#344054;font-weight:650;transition:.12s}
+.choice:hover{border-color:#9dbbe6}
+.choice.selected{border-color:var(--blue);background:#edf4ff;color:var(--blue)}
+button{font:inherit}
+.primary{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:13px 24px;font-weight:750;cursor:pointer;transition:.15s}
+.primary:hover:not(:disabled){background:#1f58ab}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.secondary{border:1px solid var(--line);background:#fff;color:#344054;border-radius:11px;padding:12px 18px;cursor:pointer;font-weight:600}
+.secondary:hover{background:#f8fafc}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.notice{background:#f4f8ff;border:1px solid #dce9ff;color:#3e5d86;padding:13px 16px;border-radius:12px;font-size:13.5px;line-height:1.8}
+
+.source{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-top:1px solid #edf0f5;gap:16px}
+.source:first-of-type{border-top:0}
+.source strong{display:block;font-size:15px}
+.source small{display:block;color:var(--muted);line-height:1.6;margin-top:4px;font-size:13.5px}
+.switch{width:48px;height:27px;border:0;border-radius:20px;background:#c9d2df;position:relative;cursor:pointer;flex:none;padding:0}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;background:#fff;border-radius:50%;transition:.15s}
+.switch.on{background:var(--blue)}
+.switch.on:after{left:24px}
+
+.result{overflow:hidden;padding:0}
+.resulthead{padding:24px 28px 12px}
+.hotelimg{width:100%;height:275px;object-fit:cover;display:block;background:#e7edf5}
+.resultbody{padding:22px 28px 28px}
+.hotelname{font-size:23px;font-weight:800;margin:6px 0 7px;color:var(--navy)}
+.meta{font-size:13.5px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.feature{padding:13px 14px;border:1px solid var(--line);border-radius:11px;font-size:14.5px;display:flex;align-items:center;background:#fcfdff}
+.foot{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:17px}
+.hidden{display:none!important}
+.pill{display:inline-block;border-radius:20px;background:#edf4ff;color:var(--blue);padding:6px 11px;font-size:12px;font-weight:750}
+
+.subhead{font-size:15.5px;font-weight:800;color:var(--navy);margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid #edf4ff}
+.subhead:first-of-type{margin-top:8px}
+.likert-anchors{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:600;line-height:1.4}
+.likert-anchors span:last-child{text-align:right}
+.likert-row{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.likert-btn{border:1px solid #dce3ed;border-radius:10px;padding:10px 4px;cursor:pointer;background:#fff;color:#344054;font-weight:700;text-align:center;transition:.12s}
+.likert-btn:hover{border-color:#9dbbe6;background:#f7faff}
+.likert-btn.selected{border-color:var(--blue);background:var(--blue);color:#fff}
+.textarea{width:100%;min-height:90px;padding:12px;border:1px solid #dce3ed;border-radius:10px;font:inherit;font-size:14px;color:var(--ink);resize:vertical;line-height:1.6}
+.textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #edf4ff}
+.pretest-box{margin-top:20px;padding:16px;border:1px dashed #9dbbe6;border-radius:12px;background:#f8fbff}
+.devbox{margin-top:20px;padding:16px;border:1px dashed #cbd5e1;border-radius:12px;background:#f8fafc;font-size:13px;color:#475569;line-height:1.7}
+.status-msg{margin-top:12px;font-size:13.5px;color:#b91c1c;font-weight:600}
+
+@media(max-width:600px){
+  main{margin:16px auto;padding:0 13px 45px}
+  .nav{padding:12px 15px}
+  .logo{font-size:18px}
+  .hero{padding:20px 18px}
+  .hero h1{font-size:16.5px;line-height:1.7}
+  .panel{padding:20px 17px}
+  .letter-box{padding:18px 16px;font-size:14.5px}
+  .consent-list{padding-left:18px}
+  .consent-sublist{padding-left:16px}
+  .scenario-box{padding:14px 16px}
+  .scenario-box p{font-size:15px}
+  .resulthead{padding:20px 17px 10px}
+  .resultbody{padding:18px 17px 22px}
+  .hotelimg{height:210px}
+  .features{grid-template-columns:1fr}
+  .likert-row{gap:4px}
+  .likert-btn{padding:9px 2px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">旅宿推薦<span>體驗調查</span></div>
+    <div class="tag">匿名學術研究問卷</div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="heroBanner">
+  <h1>本問卷為大學專題學術研究使用，採完全匿名方式填答，不會收集您的真實姓名、聯絡方式、帳號密碼或任何付款與信用卡資訊。</h1>
+</section>
+
+<!-- STEP 0: 研究說明與知情同意書 -->
+<div class="panel" id="step0">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:10%"></div></div><span class="prog-label">1 / 10 · 研究說明</span></div>
+  <div class="kicker">研究邀請函與填答說明</div>
+  <h2>親愛的受訪者您好：</h2>
+  <div class="letter-box">
+    <p>感謝您撥冗參與本次問卷調查！本問卷為國立高雄科技大學管理學院執行之學術研究（計畫名稱：《「AI太懂我，為何又愛又怕？」AI個人化推薦精準度對消費者態度矛盾之影響：決策便利、自主權威脅與資料控制權的作用》），旨在探討消費者在使用「AI 個人化旅遊住宿推薦系統」時的體驗與真實感受。</p>
+    <p>在您開始填答前，請先詳閱以下說明，以保障您的權益：</p>
+    <ol class="consent-list">
+      <li><strong>填答對象與時間：</strong>本問卷邀請年滿 18 歲（含）以上之一般消費者參與，填答時間約需 5-10 分鐘。</li>
+      <li><strong>完全匿名與資料保密：</strong>本問卷採「完全匿名」方式進行，不會蒐集您的姓名、身分證字號、電子郵件、電話或 IP 位址等任何可識別個人身分的資料。您所提供的所有資訊僅供整體學術統計分析與學術期刊發表使用，絕不對外公開或作商業用途。研究資料將儲存於加密之研究專用電腦中，並於研究結束後保存 3 年即行刪除。</li>
+      <li><strong>自願參與與退出權利：</strong>參與本調查完全出於您的自由意願，本研究無預期之生理或心理風險。在填答過程中，您隨時可以關閉視窗退出作答，且不會產生任何不良後果；但因本問卷採完全匿名設計，一旦您按下「提交」送出後，研究團隊將無法辨識並抽回您的個別資料，敬請見諒。</li>
+      <li><strong>研究團隊聯絡資訊：</strong>若您對本研究有任何疑問，歡迎隨時與我們聯繫：
+        <ul class="consent-sublist">
+          <li>計畫主持人（指導教授）：留淑芳 教授（國立高雄科技大學國際企業系 / Email：sfliu@nkust.edu.tw）</li>
+          <li>研究人員（學生）：吳蕎妤、林昕昱、郭竣騏、鍾佳錠（Email：C113159134@nkust.edu.tw）</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="consent-heading">【填答同意確認】</div>
+  <div class="consent-group" role="radiogroup" aria-label="填答同意確認">
+    <label class="consent-option" id="optAgree" for="radioAgree">
+      <input type="radio" name="consentChoice" id="radioAgree" value="agree">
+      <span>我已年滿 18 歲，並已詳閱上述說明，完全了解本研究之目的與個人權益，同意參與本次問卷調查。<span class="opt-hint">（勾選後進入下一頁開始填答）</span></span>
+    </label>
+    <label class="consent-option" id="optDecline" for="radioDecline">
+      <input type="radio" name="consentChoice" id="radioDecline" value="decline">
+      <span>我不同意參與，或未滿 18 歲。<span class="opt-hint">（勾選後直接跳轉至感謝頁面結束作答）</span></span>
+    </label>
+  </div>
+
+  <div class="actions">
+    <span></span>
+    <button class="primary" id="to1" disabled>請先勾選上方選項</button>
+  </div>
+</div>
+
+<!-- STEP DECLINE: 不同意參與或未滿 18 歲結束頁 -->
+<div class="panel hidden" id="stepDecline">
+  <div class="kicker">ENDED · 問卷已結束</div>
+  <h2>感謝您的瀏覽與關注！</h2>
+  <p class="desc">由於您選擇不同意參與本次調查或未滿 18 歲，問卷已在此結束。系統未記錄或傳送您的任何資料，您現在可以直接關閉此視窗。</p>
+  <div class="notice">若您對本研究有任何疑問，仍可透過研究說明頁所列之聯絡信箱與國立高雄科技大學國際企業系研究團隊聯繫。</div>
+  <div class="actions">
+    <button class="secondary" id="backFromDecline">不小心選錯了？返回研究說明</button>
+    <span></span>
+  </div>
+</div>
+
+<!-- STEP 1: 建立您的住宿偏好（整合適度強化的情境說明） -->
+<div class="panel hidden" id="step1">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:20%"></div></div><span class="prog-label">2 / 10 · 住宿偏好</span></div>
+  <div class="kicker">STEP 1 · 研究情境與住宿偏好</div>
+  <h2>建立您的住宿偏好</h2>
+
+  <div class="scenario-box">
+    <div class="scenario-box-label">研究情境說明（請先閱讀）</div>
+    <p>想像您正在規劃一趟<strong>四天三夜的日本福岡自由行</strong>，現在需要尋找適合自己的住宿。以下飯店名稱、照片以外的住宿條件、設施與推薦內容皆為研究情境中的<strong>虛擬資料，並非真實訂房資訊</strong>。</p>
+  </div>
+
+  <p class="desc">本次情境已先篩選一般旅客通常可接受的住宿預算範圍，排除五星級飯店及膠囊旅館。請先不考慮價格，單純依照您自己的旅遊習慣與住宿需求，回答以下六個問題。</p>
+  <div id="questions"></div>
+  <div class="actions">
+    <button class="secondary" id="back0">返回研究說明</button>
+    <button class="primary" id="to2" disabled>下一步：資料使用設定</button>
+  </div>
+</div>
+
+<!-- STEP 2: 個人化資料使用設定 -->
+<div class="panel hidden" id="step2">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:30%"></div></div><span class="prog-label">3 / 10 · 資料設定</span></div>
+  <div class="kicker">STEP 2 · 個人化資料使用設定</div>
+  <h2>推薦系統資料使用設定</h2>
+  <p class="desc">為了產生本次福岡自由行的模擬住宿推薦，智慧推薦系統（AI）可以參考以下四類資料。請先閱讀下方藍色框內的規則說明：</p>
+  <div id="controlIntro" class="notice" style="margin-bottom:8px;font-weight:600"></div>
+  <div id="sources"></div>
+  <div class="foot">※ 提醒：此處僅為研究情境模擬操作，系統不會實際讀取或存取您的任何真實紀錄或個人資料。</div>
+  <div class="actions">
+    <button class="secondary" id="back1">上一步</button>
+    <button class="primary" id="to3">確認並繼續</button>
+  </div>
+</div>
+
+<!-- STEP 3: 系統準備中 -->
+<div class="panel hidden" id="step3">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:40%"></div></div><span class="prog-label">4 / 10 · 整理推薦</span></div>
+  <div class="kicker">STEP 3 · 產生模擬推薦方案</div>
+  <h2>系統正在整理您的住宿推薦</h2>
+  <p class="desc">推薦系統將根據您剛才設定的福岡自由行住宿偏好與資料使用設定，為您呈現一項模擬住宿方案。</p>
+  <div class="scenario-note">提醒：下一頁呈現的飯店名稱、住宿條件、設施與推薦內容皆為研究情境中的<strong>虛擬資料</strong>，並非真實訂房資訊。請仔細檢視六項住宿條件後，再點擊按鈕填寫後續問卷。</div>
+  <div class="actions">
+    <button class="secondary" id="back2">上一步</button>
+    <button class="primary" id="to4">查看推薦結果</button>
+  </div>
+</div>
+
+<!-- STEP 4: 模擬住宿推薦結果 -->
+<section class="panel result hidden" id="step4">
+  <div class="resulthead">
+    <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:50%"></div></div><span class="prog-label">5 / 10 · 推薦結果</span></div>
+    <div class="kicker">STEP 4 · 模擬住宿推薦結果</div>
+    <h2>系統為您推薦以下住宿</h2>
+    <div class="scenario-note" style="margin-top:12px;margin-bottom:8px">情境提醒：四天三夜日本福岡自由行｜以下飯店條件皆為<strong>虛擬資料</strong>，請仔細檢視與您偏好的符合狀況後再進入問卷。</div>
+  </div>
+  <img class="hotelimg" alt="日本福岡商務旅館簡潔客房示意照片" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85">
+  <div class="resultbody">
+    <span class="pill">本次推薦方案</span>
+    <div class="hotelname">福岡・博多日和旅宿（虛構）</div>
+    <div class="meta">日本福岡市博多區 · 虛擬住宿資料 · 四天三夜</div>
+    <div style="margin:16px 0 4px;font-weight:800;color:var(--navy)">住宿方案特色</div>
+    <div class="meta">以下為本次模擬推薦方案的六項住宿條件</div>
+    <div class="features" id="features"></div>
+    <div class="foot">研究情境說明：本頁為學術研究用模擬介面，除了示意照片外，飯店名稱、住宿條件與推薦內容皆為虛擬資料。此體驗不會讀取您的真實搜尋紀錄、住宿紀錄、個人資料或付款／信用卡資訊。</div>
+    <div class="actions"><span></span><button class="primary" id="to5">繼續：填寫體驗問卷</button></div>
+  </div>
+</section>
+
+<!-- STEP 5: 問卷 Part 1 -->
+<div class="panel hidden" id="step5">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:60%"></div></div><span class="prog-label">6 / 10 · 問卷（1/5）</span></div>
+  <div class="kicker">PART 1 OF 5 · 問卷調查（一）</div>
+  <h2>使用便利性與系統效益感受</h2>
+  <p class="desc">請帶入「四天三夜日本福岡自由行」的情境，回想剛才獲得「福岡・博多日和旅宿」推薦的過程，評估您對下列敘述的同意程度（1 = 非常不同意 ～ 7 = 非常同意）。</p>
+  <div id="qGroup1"></div>
+  <div class="actions"><button class="secondary" id="back4">返回查看推薦結果</button><button class="primary" id="to6" disabled>下一頁（2 / 5）</button></div>
+</div>
+
+<!-- STEP 6: 問卷 Part 2 -->
+<div class="panel hidden" id="step6">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:70%"></div></div><span class="prog-label">7 / 10 · 問卷（2/5）</span></div>
+  <div class="kicker">PART 2 OF 5 · 問卷調查（二）</div>
+  <h2>自主選擇感受與內心態度評估</h2>
+  <p class="desc">請依據您內心的真實感受回答以下問題，並留意不同小節的量尺端點說明。</p>
+  <div id="qGroup2"></div>
+  <div class="actions"><button class="secondary" id="back5">上一頁</button><button class="primary" id="to7" disabled>下一頁（3 / 5）</button></div>
+</div>
+
+<!-- STEP 7: 問卷 Part 3 -->
+<div class="panel hidden" id="step7">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:80%"></div></div><span class="prog-label">8 / 10 · 問卷（3/5）</span></div>
+  <div class="kicker">PART 3 OF 5 · 問卷調查（三）</div>
+  <h2>未來使用意圖與系統設定確認</h2>
+  <p class="desc">請評估您對下列敘述的同意程度（1 = 非常不同意 ～ 7 = 非常同意）。</p>
+  <div id="qGroup3"></div>
+  <div class="actions"><button class="secondary" id="back6">上一頁</button><button class="primary" id="to8" disabled>下一頁（4 / 5）</button></div>
+</div>
+
+<!-- STEP 8: 問卷 Part 4 -->
+<div class="panel hidden" id="step8">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:90%"></div></div><span class="prog-label">9 / 10 · 問卷（4/5）</span></div>
+  <div class="kicker">PART 4 OF 5 · 問卷調查（四）</div>
+  <h2>日常 AI 使用經驗與頻率</h2>
+  <p class="desc">請依據您平常使用 AI 工具的實際習慣作答。</p>
+  <div id="qGroup4Freq"></div>
+  <div id="qGroup4Scale"></div>
+  <div class="actions"><button class="secondary" id="back7">上一頁</button><button class="primary" id="to9" disabled>下一頁（5 / 5）</button></div>
+</div>
+
+<!-- STEP 9: 問卷 Part 5 -->
+<div class="panel hidden" id="step9">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:100%"></div></div><span class="prog-label">10 / 10 · 基本資料</span></div>
+  <div class="kicker">PART 5 OF 5 · 基本資料</div>
+  <h2>旅遊經驗與基本資料</h2>
+  <p class="desc">最後請填寫幾題背景資料，所有資訊僅供本次學術研究統計分析使用，採完全匿名方式處理。</p>
+  <div id="qGroup5"></div>
+  <div class="pretest-box" id="pretestSection">
+    <div class="qtitle" style="margin-bottom:6px">【前測除錯題（僅限前測受測者選填）】</div>
+    <p class="desc" style="margin-bottom:10px">在體驗與填寫這份問卷的過程中，是否有任何題目語意不清、選項難以作答，或版面顯示異常（bug）的地方？請簡述：</p>
+    <textarea class="textarea" id="pretestFeedback" placeholder="若無異常可留空，或直接輸入您的建議..."></textarea>
+  </div>
+  <div class="status-msg" id="submitStatus"></div>
+  <div class="actions"><button class="secondary" id="back8">上一頁</button><button class="primary" id="submitAll" disabled>提交問卷</button></div>
+</div>
+
+<!-- STEP 10: 完成頁 -->
+<div class="panel hidden" id="step10">
+  <div class="kicker">COMPLETED · 實驗與問卷已完成</div>
+  <h2>感謝您的參與！</h2>
+  <p class="desc">您的回覆已成功記錄。感謝您撥冗完成本次線上住宿推薦情境體驗與問卷，您的寶貴意見將對本研究有極大的幫助。</p>
+  <div class="notice"><strong>事後說明（Debriefing）：</strong>本次研究旨在探討「推薦精準度」與「個人資料控制權」如何影響消費者對線上推薦系統的決策便利感知、自主權感受、態度矛盾與使用意圖。體驗中出現的「福岡・博多日和旅宿」及其住宿條件均為學術研究虛構資料，本系統並未實際讀取或儲存您的任何個人搜尋紀錄、住宿紀錄或付款資訊。</div>
+  <div class="devbox hidden" id="devBox">
+    <strong>研究測試者檢視區（網址加上 ?dev=1 時顯示）</strong>
+    <div id="summaryText" style="margin-top:6px"></div>
+    <div class="actions" style="margin-top:12px">
+      <button class="secondary" id="downloadCsv">下載本次填答資料（CSV）</button>
+      <button class="primary" id="restart">重新體驗（測試用）</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+/* =====================================================================
+   【請在這裡貼上你的 Google Apps Script 網頁應用程式網址】
+   範例："https://script.google.com/macros/s/AKfycbxxxxxxxx/exec"
+   ===================================================================== */
+const SHEET_WEBAPP_URL = "在此貼上你的_Apps_Script_網址";
+
+/* 正式施測時，把下面改為 false 就會隱藏「前測除錯題」 */
+const SHOW_PRETEST_BOX = true;
+
+/* 網址加上 ?dev=1 即可在完成頁看到測試者檢視區與 CSV 下載按鈕 */
+const IS_DEV_MODE = new URLSearchParams(window.location.search).get("dev") === "1";
+
+const prefs=[
+ ["住宿區域","您是否偏好住在熱鬧的商圈？","熱鬧商圈","安靜區域"],
+ ["房間風格","您是否偏好現代簡約風格的房間？","現代簡約風格","特色復古風格"],
+ ["早餐","您是否需要住宿方案包含早餐？","包含早餐","不需要早餐"],
+ ["房型","您是否偏好一大床房型？","一大床房型","雙床房型"],
+ ["大眾運輸","您是否希望住宿鄰近大眾運輸（如地鐵或車站）？","鄰近大眾運輸","不特別要求鄰近大眾運輸"],
+ ["停車空間","您是否需要住宿提供停車空間？","提供停車空間","不需要停車空間"]
+];
+const dataSources=[
+ ["搜尋紀錄","您是否允許系統參考您之前搜尋旅遊景點、交通或住宿時留下的搜尋紀錄？"],
+ ["過去住宿紀錄","您是否允許系統參考您過去入住過的住宿類型與住宿紀錄？"],
+ ["個人基本資料","您是否允許系統參考您的基本個人資料，例如性別、年齡等？"],
+ ["付款相關資訊","您是否允許系統參考您過去使用的付款方式或付款紀錄等資訊？本研究不會要求您提供真實信用卡號或銀行資料。"]
+];
+
+const surveyBlocks = {
+  group1: [
+    {
+      subtitle: "一、決策便利感受",
+      left: "1 非常不同意",
+      right: "7 非常同意",
+      items: [
+        { id: "pdc1", text: "透過這個 AI 推薦系統，我能很輕鬆地找到符合需求的住宿。" },
+        { id: "pdc2", text: "在這個情境下，決定是否選擇「福岡・博多日和旅宿」對我來說既快速又容易。" },
+        { id: "pdc3", text: "這個 AI 系統的推薦結果，讓我能夠很快地做出住宿決定。" },
+        { id: "pdc4", text: "決定要不要預訂這間推薦住宿，幾乎不需要花費我太多時間與心力。" }
+      ]
+    },
+    {
+      subtitle: "二、系統易用性與有用性",
+      left: "1 非常不同意",
+      right: "7 非常同意",
+      items: [
+        { id: "peou1", text: "使用這個 AI 住宿推薦系統並不需要花費我太多腦力（心智努力）。" },
+        { id: "peou2", text: "我覺得透過這個 AI 推薦系統來尋找與預訂住宿是非常容易的。" },
+        { id: "peou3", text: "我認為這個 AI 住宿推薦系統的操作方式清晰且容易理解。" },
+        { id: "pu1", text: "這個 AI 推薦系統整合了多樣化的旅宿選擇，能夠滿足我的所有住宿需求。" },
+        { id: "pu2", text: "系統為我量身推薦住宿，讓我感受到被貼心服務的尊榮感。" },
+        { id: "pu3", text: "相較於傳統自己上網搜尋比價，使用這個 AI 推薦系統能讓我更有效率地掌握與確認訂房流程。" },
+        { id: "pu4", text: "相較於傳統訂房方式，使用這個 AI 推薦系統讓尋找與預訂住宿變得更加便利。" }
+      ]
+    }
+  ],
+  group2: [
+    {
+      subtitle: "一、自主選擇感受",
+      left: "1 非常不同意",
+      right: "7 非常同意",
+      items: [
+        { id: "pta1", text: "這個 AI 推薦系統的運作方式，威脅到了我自由選擇住宿的權利。" },
+        { id: "pta2", text: "這個 AI 推薦系統試圖替我做住宿決定。" },
+        { id: "att1", text: "為確認您有仔細閱讀題目，本題請直接選擇「2」。" },
+        { id: "pta3", text: "這個 AI 推薦系統試圖操縱我的住宿選擇。" },
+        { id: "pta4", text: "這個 AI 推薦系統給了我一種強迫我接受推薦結果的壓力。" }
+      ]
+    },
+    {
+      subtitle: "二、內心感受評估（語意量尺）",
+      intro: "關於是否要選擇系統推薦的「福岡・博多日和旅宿」，請評估您內心的感受程度（1 ～ 7 分）。",
+      items: [
+        {
+          id: "sa1",
+          text: "對於 AI 住宿推薦，我內心的衝突（矛盾）感受程度：",
+          left: "1 完全沒有衝突（矛盾）感",
+          right: "7 強烈衝突（矛盾）感"
+        },
+        {
+          id: "sa2",
+          text: "對於這項 AI 住宿推薦結果，我內心的猶豫不決感受程度：",
+          left: "1 完全沒有猶豫不決感",
+          right: "7 強烈猶豫不決感"
+        },
+        {
+          id: "sa3",
+          text: "對於這項 AI 住宿推薦結果，我內心的反應傾向：",
+          left: "1 完全單一傾向（純粹喜歡或純粹排斥）",
+          right: "7 強烈複雜交織（既喜歡又排斥）"
+        }
+      ]
+    },
+    {
+      subtitle: "三、綜合矛盾感受",
+      left: "1 非常不同意",
+      right: "7 非常同意",
+      items: [
+        { id: "sa4", text: "我認為使用這個 AI 住宿推薦系統雖然很方便，但又讓人擔心隱私或自主選擇權受限，這讓我產生了矛盾的感受。" }
+      ]
+    }
+  ],
+  group3: [
+    {
+      subtitle: "一、使用意圖",
+      left: "1 非常不同意",
+      right: "7 非常同意",
+      items: [
+        { id: "iu1", text: "未來我非常有可能會使用這類 AI 住宿推薦系統。" },
+        { id: "iu2", text: "我會向其他人推薦使用這類 AI 住宿推薦系統。" },
+        { id: "iu3", text: "只要有訂房需求，我會盡可能經常使用這類 AI 住宿推薦系統。" }
+      ]
+    },
+    {
+      subtitle: "二、情境與系統設定確認",
+      left: "1 非常不同意",
+      right: "7 非常同意",
+      items: [
+        { id: "mc_acc", text: "我認為系統推薦的「福岡・博多日和旅宿」高度符合我剛剛設定的住宿偏好。" },
+        { id: "mc_ctrl", text: "在剛才的系統設定中，我覺得自己能自主決定系統可以使用哪些個人資料。" },
+        { id: "realism", text: "我能夠投入並想像自己正處於規劃福岡自由行的情境中。" }
+      ]
+    }
+  ],
+  group4Scale: [
+    {
+      subtitle: "二、AI 使用經驗量表",
+      left: "1 非常不同意",
+      right: "7 非常同意",
+      items: [
+        { id: "ai_exp1", text: "我在日常生活中經常使用各種 AI 智慧工具來協助我查詢資訊或做決定。" },
+        { id: "ai_exp2", text: "我對操作各類 AI 推薦或對話系統已經有相當豐富的經驗。" },
+        { id: "ai_exp3", text: "使用 AI 工具輔助日常生活決策，已經成為我的一種習慣。" }
+      ]
+    }
+  ]
+};
+
+const aiFreqQuestion = {
+  id: "ai_freq",
+  text: "請問您平均多久使用一次生成式 AI 或 AI 智慧推薦工具（如 ChatGPT、Gemini、旅遊／購物 AI 推薦功能等）？",
+  options: [
+    { label: "每天使用多次", value: "每天使用多次", tier: "heavy" },
+    { label: "每天使用一次", value: "每天使用一次", tier: "heavy" },
+    { label: "每週使用 2～3 次", value: "每週使用 2～3 次", tier: "light" },
+    { label: "每週使用 1 次或更少", value: "每週使用 1 次或更少", tier: "light" },
+    { label: "幾乎沒有使用過", value: "幾乎沒有使用過", tier: "light" }
+  ]
+};
+
+const demoQuestions = [
+  { id: "exp_booking", text: "1. 過去一年內，您透過線上訂房平台（如 Agoda、Booking.com 等）自行預訂住宿的次數？", options: ["0 次（沒有經驗）", "1～2 次", "3～5 次", "6 次以上"] },
+  { id: "gender", text: "2. 您的性別：", options: ["男性", "女性", "非二元性別", "不願透露"] },
+  { id: "age", text: "3. 您的年齡區間：", options: ["18～24 歲", "25～34 歲", "35～44 歲", "45～54 歲", "55 歲以上"] },
+  { id: "edu", text: "4. 您的最高教育程度（含在學）：", options: ["高中職以下", "大學／專科", "碩士以上"] },
+  { id: "job", text: "5. 您目前的職業或身分：", options: ["學生", "上班族", "自由業／自營商", "家管／退休", "其他"] }
+];
+
+let answers=Array(6).fill(null),control=null,accuracy=null,matched=[],sourceToggles=[true,true,true,true];
+let surveyResponses={};
+let startTime=new Date().toISOString();
+let lastRecord=null;
+let consentValue=null;
+
+const $=id=>document.getElementById(id);
+const allSteps=["step0","stepDecline","step1","step2","step3","step4","step5","step6","step7","step8","step9","step10"];
+function show(id){
+  allSteps.forEach(x=>$(x).classList.toggle("hidden",x!==id));
+  $("heroBanner").classList.toggle("hidden", id !== "step0");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+if(!SHOW_PRETEST_BOX) $("pretestSection").classList.add("hidden");
+if(IS_DEV_MODE) $("devBox").classList.remove("hidden");
+
+function updateConsentUI(val){
+  consentValue = val;
+  $("optAgree").classList.toggle("selected-agree", val === "agree");
+  $("optDecline").classList.toggle("selected-decline", val === "decline");
+  if(val === "agree"){
+    $("to1").disabled = false;
+    $("to1").textContent = "進入下一頁開始填答";
+  } else if(val === "decline"){
+    $("to1").disabled = false;
+    $("to1").textContent = "結束作答";
+  } else {
+    $("to1").disabled = true;
+    $("to1").textContent = "請先勾選上方選項";
+  }
+}
+
+document.querySelectorAll('input[name="consentChoice"]').forEach(radio => {
+  radio.addEventListener("change", e => updateConsentUI(e.target.value));
+});
+
+function renderQuestions(){
+ $("questions").innerHTML=prefs.map((p,i)=>`<div class="question"><div class="qtitle">${i+1}. ${p[1]}</div><div class="choices"><button type="button" class="choice ${answers[i]===true?"selected":""}" data-i="${i}" data-v="true">是</button><button type="button" class="choice ${answers[i]===false?"selected":""}" data-i="${i}" data-v="false">否</button></div></div>`).join("");
+ document.querySelectorAll("#questions .choice").forEach(b=>b.addEventListener("click",()=>{answers[+b.dataset.i]=b.dataset.v==="true";renderQuestions();$("to2").disabled=answers.some(x=>x===null)}));
+}
+function rand(n){return Math.floor(Math.random()*n)}
+function assign(){
+ if(control !== null) return;
+ control=Math.random()<.5?"high":"low";
+ accuracy=[2,4,6][rand(3)];
+ matched=Array(6).fill(false);
+ let indices=[0,1,2,3,4,5];
+ for(let i=indices.length-1;i>0;i--){let j=rand(i+1);[indices[i],indices[j]]=[indices[j],indices[i]]}
+ indices.slice(0,accuracy).forEach(i=>matched[i]=true);
+ sourceToggles=[true,true,true,true];
+}
+function renderControl(){
+ $("controlIntro").textContent=control==="high"
+ ?"以下四類資料目前皆設定為允許使用。您可以自行開啟或關閉各項開關，自主調整系統是否能參考這些資料。"
+ :"系統將依照目前的預設設定，使用以下四類資料產生本次住宿推薦；在完成推薦前，您無法自行調整這些項目。";
+ $("sources").innerHTML=dataSources.map((s,i)=>`<div class="source"><div><strong>${s[0]}</strong><small>${s[1]}</small></div>${control==="high"?`<button type="button" class="switch ${sourceToggles[i]?"on":""}" aria-label="切換${s[0]}" aria-pressed="${sourceToggles[i]}" data-switch="${i}"></button>`:`<span class="pill">依預設設定使用</span>`}</div>`).join("");
+ document.querySelectorAll("[data-switch]").forEach(b=>b.addEventListener("click",()=>{let i=+b.dataset.switch;sourceToggles[i]=!sourceToggles[i];b.classList.toggle("on",sourceToggles[i]);b.setAttribute("aria-pressed",String(sourceToggles[i]))}));
+}
+function renderResult(){
+ $("features").innerHTML=prefs.map((p,i)=>{
+   let preferred=answers[i]?p[2]:p[3],other=answers[i]?p[3]:p[2],value=matched[i]?preferred:other;
+   return `<div class="feature"><span><b>${p[0]}：</b>${value}</span></div>`;
+ }).join("");
+}
+
+function renderLikertGroup(containerId, blocks, nextBtnId, extraCheck){
+  let html = "";
+  let qNum = 1;
+  blocks.forEach(sec => {
+    html += `<div class="subhead">${sec.subtitle}</div>`;
+    if(sec.intro) html += `<div class="notice" style="margin-bottom:12px">${sec.intro}</div>`;
+    sec.items.forEach(item => {
+      const val = surveyResponses[item.id];
+      const leftLabel = item.left || sec.left;
+      const rightLabel = item.right || sec.right;
+      html += `<div class="question">
+        <div class="qtitle">${qNum++}. ${item.text}</div>
+        <div class="likert-anchors"><span>${leftLabel}</span><span>${rightLabel}</span></div>
+        <div class="likert-row">
+          ${[1,2,3,4,5,6,7].map(n=>`<button type="button" class="likert-btn ${val===n?"selected":""}" data-qid="${item.id}" data-val="${n}">${n}</button>`).join("")}
+        </div>
+      </div>`;
+    });
+  });
+  $(containerId).innerHTML = html;
+  const allIds = blocks.flatMap(s => s.items.map(i => i.id));
+  const incomplete = allIds.some(id => surveyResponses[id] === undefined) || (extraCheck ? !extraCheck() : false);
+  $(nextBtnId).disabled = incomplete;
+
+  $(containerId).querySelectorAll(".likert-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      surveyResponses[btn.dataset.qid] = +btn.dataset.val;
+      renderLikertGroup(containerId, blocks, nextBtnId, extraCheck);
+    });
+  });
+}
+
+function renderPart4(){
+  const val = surveyResponses[aiFreqQuestion.id];
+  $("qGroup4Freq").innerHTML = `<div class="subhead">一、AI 使用頻率</div>
+    <div class="question">
+      <div class="qtitle">1. ${aiFreqQuestion.text}</div>
+      <div class="choices">
+        ${aiFreqQuestion.options.map(opt => `<button type="button" class="choice ${val===opt.value?"selected":""}" data-val="${opt.value}" data-tier="${opt.tier}">${opt.label}</button>`).join("")}
+      </div>
+    </div>`;
+  $("qGroup4Freq").querySelectorAll(".choice").forEach(btn => {
+    btn.addEventListener("click", () => {
+      surveyResponses[aiFreqQuestion.id] = btn.dataset.val;
+      surveyResponses.ai_user_type = btn.dataset.tier;
+      renderPart4();
+    });
+  });
+  renderLikertGroup("qGroup4Scale", surveyBlocks.group4Scale, "to9", () => Boolean(surveyResponses[aiFreqQuestion.id]));
+}
+
+function renderDemoGroup(){
+  $("qGroup5").innerHTML = demoQuestions.map(q => {
+    const val = surveyResponses[q.id];
+    return `<div class="question">
+      <div class="qtitle">${q.text}</div>
+      <div class="choices">
+        ${q.options.map(opt => `<button type="button" class="choice ${val===opt?"selected":""}" data-qid="${q.id}" data-val="${opt}">${opt}</button>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+  $("submitAll").disabled = demoQuestions.some(q => !surveyResponses[q.id]);
+  $("qGroup5").querySelectorAll(".choice").forEach(btn => {
+    btn.addEventListener("click", () => {
+      surveyResponses[btn.dataset.qid] = btn.dataset.val;
+      renderDemoGroup();
+    });
+  });
+}
+
+function buildRecord(){
+  const endIso = new Date().toISOString();
+  const durationSec = Math.round((new Date(endIso) - new Date(startTime)) / 1000);
+  const attPass = surveyResponses.att1 === 2 ? "PASS" : "FAIL";
+  const feedback = ($("pretestFeedback").value || "").trim();
+  return {
+    timestamp_start: startTime,
+    timestamp_end: endIso,
+    duration_sec: durationSec,
+    condition_control: control,
+    condition_accuracy: accuracy,
+    pref_area: answers[0] ? "熱鬧商圈" : "安靜區域",
+    pref_style: answers[1] ? "現代簡約" : "特色復古",
+    pref_breakfast: answers[2] ? "包含早餐" : "不需要早餐",
+    pref_bed: answers[3] ? "一大床" : "雙床",
+    pref_transit: answers[4] ? "鄰近大眾運輸" : "不特別要求",
+    pref_parking: answers[5] ? "需要停車" : "不需要停車",
+    toggles_search: sourceToggles[0],
+    toggles_history: sourceToggles[1],
+    toggles_profile: sourceToggles[2],
+    toggles_payment: sourceToggles[3],
+    pdc1: surveyResponses.pdc1,
+    pdc2: surveyResponses.pdc2,
+    pdc3: surveyResponses.pdc3,
+    pdc4: surveyResponses.pdc4,
+    peou1: surveyResponses.peou1,
+    peou2: surveyResponses.peou2,
+    peou3: surveyResponses.peou3,
+    pu1: surveyResponses.pu1,
+    pu2: surveyResponses.pu2,
+    pu3: surveyResponses.pu3,
+    pu4: surveyResponses.pu4,
+    pta1: surveyResponses.pta1,
+    pta2: surveyResponses.pta2,
+    att1: surveyResponses.att1,
+    attention_check_status: attPass,
+    pta3: surveyResponses.pta3,
+    pta4: surveyResponses.pta4,
+    sa1: surveyResponses.sa1,
+    sa2: surveyResponses.sa2,
+    sa3: surveyResponses.sa3,
+    sa4: surveyResponses.sa4,
+    iu1: surveyResponses.iu1,
+    iu2: surveyResponses.iu2,
+    iu3: surveyResponses.iu3,
+    mc_acc: surveyResponses.mc_acc,
+    mc_ctrl: surveyResponses.mc_ctrl,
+    realism: surveyResponses.realism,
+    ai_freq: surveyResponses.ai_freq,
+    ai_user_type: surveyResponses.ai_user_type,
+    ai_exp1: surveyResponses.ai_exp1,
+    ai_exp2: surveyResponses.ai_exp2,
+    ai_exp3: surveyResponses.ai_exp3,
+    exp_booking: surveyResponses.exp_booking,
+    gender: surveyResponses.gender,
+    age: surveyResponses.age,
+    edu: surveyResponses.edu,
+    job: surveyResponses.job,
+    pretest_feedback: feedback
+  };
+}
+
+async function submitToGoogleSheet(){
+  const btn = $("submitAll");
+  const status = $("submitStatus");
+  btn.disabled = true;
+  btn.textContent = "資料傳送中，請稍候...";
+  status.textContent = "";
+
+  lastRecord = buildRecord();
+
+  const isConfigured = SHEET_WEBAPP_URL && SHEET_WEBAPP_URL.startsWith("https://script.google.com/");
+  if(isConfigured){
+    try {
+      await fetch(SHEET_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(lastRecord)
+      });
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "重新提交問卷";
+      status.textContent = "網路連線異常，請再點擊一次「重新提交問卷」。";
+      return;
+    }
+  }
+
+  renderSummary(isConfigured);
+  show("step10");
+}
+
+function renderSummary(sentToSheet){
+  const rec = lastRecord || buildRecord();
+  $("summaryText").innerHTML = `隨機分派組別：<b>資料控制權 = ${rec.condition_control}</b>、<b>推薦精準度 = ${rec.condition_accuracy}/6</b>｜填答秒數：<b>${rec.duration_sec} 秒</b>｜注意力檢核：<b>${rec.attention_check_status}</b>｜AI 使用者分群：<b>${rec.ai_user_type}</b>｜雲端回傳狀態：<b>${sentToSheet ? "已送出至 Google 試算表" : "尚未填入 Apps Script 網址（僅本機測試）"}</b>`;
+}
+
+function downloadCSV(){
+  const rec = lastRecord || buildRecord();
+  const keys = Object.keys(rec);
+  const esc = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const csv = "\uFEFF" + keys.join(",") + "\n" + keys.map(k => esc(rec[k])).join(",") + "\n";
+  const blob = new Blob([csv], {type: "text/csv;charset=utf-8;"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `HotelSurvey_response_${Date.now()}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+$("to1").onclick=()=>{
+  if(consentValue === "agree") show("step1");
+  else if(consentValue === "decline") show("stepDecline");
+};
+$("backFromDecline").onclick=()=>{
+  $("radioAgree").checked = false;
+  $("radioDecline").checked = false;
+  updateConsentUI(null);
+  show("step0");
+};
+$("back0").onclick=()=>show("step0");
+$("to2").onclick=()=>{assign();renderControl();show("step2")};
+$("back1").onclick=()=>show("step1");
+$("to3").onclick=()=>show("step3");
+$("back2").onclick=()=>show("step2");
+$("to4").onclick=()=>{renderResult();show("step4")};
+$("to5").onclick=()=>{renderLikertGroup("qGroup1", surveyBlocks.group1, "to6");show("step5")};
+$("back4").onclick=()=>show("step4");
+$("to6").onclick=()=>{renderLikertGroup("qGroup2", surveyBlocks.group2, "to7");show("step6")};
+$("back5").onclick=()=>show("step5");
+$("to7").onclick=()=>{renderLikertGroup("qGroup3", surveyBlocks.group3, "to8");show("step7")};
+$("back6").onclick=()=>show("step6");
+$("to8").onclick=()=>{renderPart4();show("step8")};
+$("back7").onclick=()=>show("step7");
+$("to9").onclick=()=>{renderDemoGroup();show("step9")};
+$("back8").onclick=()=>show("step8");
+$("submitAll").onclick=submitToGoogleSheet;
+$("downloadCsv").onclick=downloadCSV;
+$("restart").onclick=()=>{
+  answers=Array(6).fill(null);
+  control=null;accuracy=null;matched=[];
+  sourceToggles=[true,true,true,true];
+  surveyResponses={};
+  lastRecord=null;
+  $("radioAgree").checked=false;
+  $("radioDecline").checked=false;
+  updateConsentUI(null);
+  $("to2").disabled=true;
+  $("pretestFeedback").value="";
+  $("submitAll").textContent="提交問卷";
+  $("submitStatus").textContent="";
+  startTime=new Date().toISOString();
+  renderQuestions();
+  show("step0");
+};
+
+renderQuestions();
+</script>
+</body></html>
